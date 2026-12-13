@@ -6,7 +6,7 @@
   var SHORT_URL = "https://soundcloud.com/ammonia-mashina/sets/totalize";
   var WIDGET_SRC =
     "https://w.soundcloud.com/player/?url=" +
-    encodeURIComponent("https://api.soundcloud.com/playlists/soundcloud%3Aplaylists%3A2050724382") +
+    encodeURIComponent("https://api.soundcloud.com/playlists/2050724382") +
     "&color=%2309090b&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false";
 
   var FALLBACK_TRACKS = [
