@@ -12,7 +12,7 @@
       links: [
         { label: "github.com/hellhoundisalab", href: "https://github.com/hellhoundisalab" },
         { label: "shomei.ru", href: "https://shomei.ru" },
-        { label: "soundcloud // totalize", href: "https://on.soundcloud.com/oz6mMmsBesp0MXMNou" }
+        { label: "soundcloud // totalize", href: "https://soundcloud.com/ammonia-mashina/sets/totalize" }
       ]
     },
     tools: {
