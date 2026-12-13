@@ -37,6 +37,10 @@
         { label: "source on github", href: "https://github.com/hellhoundisalab/shomei" }
       ]
     },
+    hole: {
+      line: "Drop text or files on one device and pick them up on another over the same LAN. Items expire automatically.",
+      links: [{ label: "source on github", href: "https://github.com/hellhoundisalab/hole" }]
+    },
     cachemire: {
       title: "cachemire",
       glyph: "❖",
@@ -121,9 +125,13 @@
   const reduce = matchMedia('(prefers-reduced-motion: reduce)');
   let slot, current, trigger, closing = false;
 
-  function transformBetween(from, to) {
-    return 'translate(' + (from.left-to.left) + 'px,' + (from.top-to.top) + 'px) scale(' + from.width/to.width + ',' + from.height/to.height + ')';
+  // Resize the frame, not its contents: scaling the dialog also squeezes its type and glyphs.
+  function frame(rect) {
+    return { margin: '0px', inset: `${rect.top}px auto auto ${rect.left}px`,
+      width: `${rect.width}px`, height: `${rect.height}px` };
   }
+  let opening;
+
   function openChamber(key, card) {
     if (zoom.open) return;
     current = card;
@@ -133,6 +141,17 @@
     slot = document.createElement('div');
     slot.className = 'chamber--' + key;
     slot.style.height = origin.height + 'px';
+    const grid = card.parentElement;
+    const bounds = grid.getBoundingClientRect();
+    grid.querySelectorAll('.chamber').forEach(other => {
+      if (other === card) return;
+      const r = other.getBoundingClientRect();
+      const x = (r.left - origin.left + (r.width - origin.width) / 2) / bounds.width;
+      const y = (r.top - origin.top + (r.height - origin.height) / 2) / bounds.height;
+      other.style.setProperty('--spread-x', `${18 * x}px`);
+      other.style.setProperty('--spread-y', `${24 * y}px`);
+    });
+    zoom.style.setProperty('--accent', getComputedStyle(card).getPropertyValue('--accent'));
     card.replaceWith(slot);
     zoom.append(card);
     zoom.showModal();
@@ -140,17 +159,17 @@
     back.focus({preventScroll:true});
     getComputedStyle(zoom, "::backdrop").opacity;
     zoom.classList.add("revealed");
-    if (!reduce.matches) zoom.animate([{transform:transformBetween(origin, zoom.getBoundingClientRect())},{transform:'none'}],{duration:520,easing:'cubic-bezier(.32,0,.18,1)'});
+    if (!reduce.matches) opening = zoom.animate([frame(origin), frame(zoom.getBoundingClientRect())], {duration:520, easing:'cubic-bezier(.32,0,.18,1)'});
   }
   async function closeZoom() {
     if (!zoom.open || closing) return;
     closing = true;
     zoom.classList.remove('revealed');
     if (!reduce.matches) {
-      const start = getComputedStyle(zoom).transform;
-      zoom.getAnimations().filter(a => a.effect?.target === zoom && !a.effect.pseudoElement).forEach(a => a.cancel());
-      const end = transformBetween(slot.getBoundingClientRect(), zoom.getBoundingClientRect());
-      await zoom.animate([{transform:start},{transform:end}],{duration:440,easing:'cubic-bezier(.4,0,.2,1)'}).finished;
+      const start = frame(zoom.getBoundingClientRect());
+      opening?.cancel();
+      const end = frame(slot.getBoundingClientRect());
+      await zoom.animate([start, end], {duration:440, easing:'cubic-bezier(.4,0,.2,1)'}).finished;
     }
     zoom.close();
     slot.replaceWith(current);
@@ -164,8 +183,10 @@
     if (item) {
       const details = document.createElement('div');
       details.className = 'card-details';
-      const p = document.createElement('p'); p.textContent = item.line; details.append(p);
-      item.links.forEach(link => {const a = document.createElement('a'); a.href = link.href; a.textContent = link.label; details.append(a);});
+      const inner = document.createElement('div');
+      const p = document.createElement('p'); p.textContent = item.line; inner.append(p);
+      item.links.forEach(link => {const a = document.createElement('a'); a.href = link.href; a.textContent = link.label; inner.append(a);});
+      details.append(inner);
       card.append(details);
     }
     card.addEventListener('click', event => {
