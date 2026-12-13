@@ -7,8 +7,8 @@
       title: "hellhoundisalab",
       glyph: "◎",
       accent: "var(--acc-self)",
-      line: "I build AI and search systems, small browser tools, and electronic music.",
-      cells: ["AI / RAG", "ML PIPELINES", "DISTRIBUTED SYS", "GRAPH SEARCH", "ELECTRONIC SOUND"],
+      line: "I build AI and search systems, small browser tools, and music.",
+      cells: ["AI / RAG", "ML PIPELINES", "DISTRIBUTED SYS", "GRAPH SEARCH", "SOUND"],
       links: [
         { label: "github.com/hellhoundisalab", href: "https://github.com/hellhoundisalab" },
         { label: "shomei.ru", href: "https://shomei.ru" },
