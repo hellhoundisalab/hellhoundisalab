@@ -6,7 +6,7 @@
   var SHORT_URL = "https://on.soundcloud.com/oz6mMmsBesp0MXMNou";
   var WIDGET_SRC =
     "https://w.soundcloud.com/player/?url=" +
-    encodeURIComponent(PLAYLIST_URL) +
+    encodeURIComponent("https://api.soundcloud.com/playlists/soundcloud:playlists:2050724382?secret_token=s-EjLhvUnYZKu") +
     "&color=%2309090b&auto_play=false&hide_related=true&show_comments=false&show_user=false&show_reposts=false&show_teaser=false&visual=false";
 
   var FALLBACK_TRACKS = [
